@@ -1,0 +1,226 @@
+/* 整體頁面設定 */
+:root {
+    --bg-color: #0d0e15;
+    --text-color: #e2e8f0;
+    --accent-color: #a78bfa;
+    --accent-glow: rgba(167, 139, 250, 0.5);
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --border-radius: 16px;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-image: radial-gradient(circle at 50% 0%, #2e1065, #0d0e15 70%);
+}
+
+.container {
+    max-width: 600px;
+    width: 90%;
+    margin: 20px;
+    text-align: center;
+}
+
+header h1 {
+    color: var(--accent-color);
+    text-shadow: 0 0 10px var(--accent-glow);
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    color: #94a3b8;
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+/* 互動區域與動畫 */
+.crystal-ball {
+    font-size: 8rem;
+    cursor: pointer;
+    display: inline-block;
+    transition: transform 0.3s ease, filter 0.3s ease;
+    filter: drop-shadow(0 0 25px var(--accent-glow));
+    animation: floating 3s ease-in-out infinite;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes floating {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+.crystal-ball:active {
+    transform: scale(0.9);
+}
+
+.crystal-ball.shaking {
+    animation: shake 0.5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0) translateY(0) rotate(0); }
+    25% { transform: translateX(-5px) translateY(5px) rotate(-5deg); filter: drop-shadow(0 0 40px var(--accent-color)); }
+    50% { transform: translateX(5px) translateY(-5px) rotate(5deg); }
+    75% { transform: translateX(5px) translateY(5px) rotate(-5deg); }
+    100% { transform: translateX(0) translateY(0) rotate(0); }
+}
+
+/* 按鈕樣式 */
+button {
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    font-size: 1.2rem;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-top: 1.5rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(79, 70, 229, 0.6);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+button:disabled {
+    background: #475569;
+    box-shadow: none;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+#retry-btn {
+    background: transparent;
+    border: 2px solid var(--accent-color);
+    color: var(--accent-color);
+    box-shadow: none;
+}
+
+#retry-btn:hover {
+    background: rgba(167, 139, 250, 0.1);
+    box-shadow: 0 0 15px var(--accent-glow);
+}
+
+/* 結果區塊樣式 */
+.hidden {
+    display: none !important;
+}
+
+#result-area {
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--border-radius);
+    padding: 2.5rem 2rem;
+    backdrop-filter: blur(10px);
+    animation: fadeIn 0.8s ease-out;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+#result-title {
+    color: #fcd34d;
+    font-size: 2.8rem;
+    margin: 0 0 0.5rem 0;
+    text-shadow: 0 0 20px rgba(252, 211, 77, 0.5);
+}
+
+.result-desc {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    color: #e2e8f0;
+    line-height: 1.6;
+}
+
+/* 運勢細節分類 */
+.aspects {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+    text-align: left;
+}
+
+.aspect {
+    background: rgba(0, 0, 0, 0.25);
+    padding: 1.2rem;
+    border-radius: 12px;
+    border-left: 4px solid var(--accent-color);
+    transition: transform 0.2s ease;
+}
+
+.aspect:hover {
+    transform: translateX(3px);
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.aspect-title {
+    font-weight: bold;
+    color: #cbd5e1;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+}
+
+.aspect-title .icon {
+    margin-right: 8px;
+    font-size: 1.2rem;
+}
+
+.aspect-text {
+    font-size: 1rem;
+    color: #94a3b8;
+    line-height: 1.4;
+}
+
+.conclusion {
+    font-size: 1.2rem;
+    font-style: italic;
+    color: #a78bfa;
+    border-top: 1px dashed rgba(167, 139, 250, 0.3);
+    padding-top: 1.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: bold;
+}
+
+/* RWD 響應式設計 */
+@media (max-width: 500px) {
+    .aspects {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    header h1 {
+        font-size: 1.8rem;
+    }
+    
+    #result-title {
+        font-size: 2.2rem;
+    }
+    
+    .crystal-ball {
+        font-size: 6rem;
+    }
+}

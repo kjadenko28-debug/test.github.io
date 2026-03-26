@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ 神秘運勢占卜 ✨</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✨ 神秘今日運勢占卜 ✨</h1>
+            <p>點擊水晶球，揭曉你今天的宇宙指引</p>
+        </header>
+        
+        <main>
+            <!-- 占卜互動區 -->
+            <div id="divination-area">
+                <div class="crystal-ball" id="draw-btn" title="點擊水晶球占卜">
+                    <span class="emoji">🔮</span>
+                </div>
+                <div>
+                    <button id="draw-btn-text" class="primary-btn">開始占卜</button>
+                </div>
+            </div>
+
+            <!-- 結果顯示區 -->
+            <div id="result-area" class="hidden">
+                <h2 id="result-title">大吉</h2>
+                <p id="result-desc" class="result-desc">今天運氣爆棚！</p>
+                
+                <div class="aspects">
+                    <div class="aspect">
+                        <div class="aspect-title"><span class="icon">💼</span> <span>工作事業</span></div>
+                        <div id="aspect-work" class="aspect-text">...</div>
+                    </div>
+                    <div class="aspect">
+                        <div class="aspect-title"><span class="icon">📚</span> <span>學業考運</span></div>
+                        <div id="aspect-study" class="aspect-text">...</div>
+                    </div>
+                    <div class="aspect">
+                        <div class="aspect-title"><span class="icon">❤️</span> <span>戀愛人際</span></div>
+                        <div id="aspect-love" class="aspect-text">...</div>
+                    </div>
+                    <div class="aspect">
+                        <div class="aspect-title"><span class="icon">💰</span> <span>金錢財運</span></div>
+                        <div id="aspect-money" class="aspect-text">...</div>
+                    </div>
+                </div>
+                
+                <p id="result-conclusion" class="conclusion">結語</p>
+                <button id="retry-btn" class="secondary-btn">再來一次</button>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
